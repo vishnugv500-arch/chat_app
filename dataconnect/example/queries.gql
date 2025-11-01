@@ -1,0 +1,30 @@
+mutation CreatePublicMovieReview($movieId: UUID!, $rating: Int!, $reviewText: String, $watchId: UUID!) @auth(level: PUBLIC) {
+  review_insert(data: {movieId: $movieId, rating: $rating, reviewText: $reviewText, watchId: $watchId, isPublic: true, userId_expr: "uuidV4()"})
+}
+
+query GetPublicMovies @auth(level: PUBLIC) {
+  movies {
+    id
+    title
+    summary
+    year
+    genres
+  }
+}
+
+query GetUserWatchHistory($userId: UUID!) @auth(level: USER) {
+  watches(where: {userId: {eq: $userId}}) {
+    id
+    movieId
+    watchDate
+    location
+    movie {
+      title
+      year
+    }
+  }
+}
+
+mutation UpdateListDescription($id: UUID!, $description: String!) @auth(level: USER) {
+  list_update(key: {id: $id}, data: {description: $description, updatedAt_expr: "request.time"})
+}

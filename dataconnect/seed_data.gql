@@ -1,0 +1,16 @@
+mutation SeedData @auth(level: USER) {
+  movie_insertMany(data: [
+    {
+      title: "Inception",
+      genres: ["sci-fi", "action"],
+      runtimeMinutes: 148,
+      year: 2010
+    },
+    {
+      title: "The Matrix",
+      genres: ["sci-fi", "action"],
+      runtimeMinutes: 136,
+      year: 1999
+    }
+  ])
+}
